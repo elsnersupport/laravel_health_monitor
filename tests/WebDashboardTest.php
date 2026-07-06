@@ -1,6 +1,6 @@
 <?php
 
-namespace Elsner\AiWatcher\Tests;
+namespace Elsner\HealthMonitor\Tests;
 
 use Illuminate\Support\Facades\Http;
 
@@ -30,25 +30,25 @@ class WebDashboardTest extends TestCase
 
     public function test_dashboard_page_loads()
     {
-        $this->get('/laravel-ai-monitor')
+        $this->get('/laravel-health-monitor')
             ->assertStatus(200)
-            ->assertSee('Laravel AI Monitor')
+            ->assertSee('Laravel Health Monitor')
             ->assertSee('Check any package');
     }
 
     public function test_dashboard_has_list_and_grid_view_toggle()
     {
-        $this->get('/laravel-ai-monitor')
+        $this->get('/laravel-health-monitor')
             ->assertStatus(200)
-            ->assertSee('aiw-view-list', false)
-            ->assertSee('aiw-view-grid', false);
+            ->assertSee('lhm-view-list', false)
+            ->assertSee('lhm-view-grid', false);
     }
 
     public function test_check_renders_health_report_for_any_package()
     {
         $this->fakeApis();
 
-        $this->get('/laravel-ai-monitor/check?package=acme/laravel-demo&laravel=12')
+        $this->get('/laravel-health-monitor/check?package=acme/laravel-demo&laravel=12')
             ->assertStatus(200)
             ->assertSee('acme/laravel-demo')
             ->assertSee('5 Dimensions. 1 Health Score.')
@@ -60,14 +60,14 @@ class WebDashboardTest extends TestCase
     {
         $this->fakeApis();
 
-        $this->get('/laravel-ai-monitor/check?package=acme/laravel-demo&format=json')
+        $this->get('/laravel-health-monitor/check?package=acme/laravel-demo&format=json')
             ->assertStatus(200)
             ->assertJsonStructure(['package', 'score', 'status', 'dimensions', 'metrics']);
     }
 
     public function test_invalid_package_name_redirects_with_error()
     {
-        $this->get('/laravel-ai-monitor/check?package=not-a-valid-name')
+        $this->get('/laravel-health-monitor/check?package=not-a-valid-name')
             ->assertStatus(302)
             ->assertRedirect();
     }
@@ -78,7 +78,7 @@ class WebDashboardTest extends TestCase
             'packagist.org/packages/*' => Http::response(['status' => 'error'], 404),
         ]);
 
-        $this->get('/laravel-ai-monitor/check?package=acme/does-not-exist&format=json')
+        $this->get('/laravel-health-monitor/check?package=acme/does-not-exist&format=json')
             ->assertStatus(404)
             ->assertJsonStructure(['error']);
     }

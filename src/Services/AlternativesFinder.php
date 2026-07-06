@@ -1,6 +1,6 @@
 <?php
 
-namespace Elsner\AiWatcher\Services;
+namespace Elsner\HealthMonitor\Services;
 
 class AlternativesFinder
 {
@@ -24,7 +24,7 @@ class AlternativesFinder
      */
     public function find($package, array $packageData, $fresh = false)
     {
-        $limit = (int) config('ai-watcher.alternatives.limit', 3);
+        $limit = (int) config('health-monitor.alternatives.limit', 3);
         $vendor = explode('/', $package)[0];
 
         $results = [];

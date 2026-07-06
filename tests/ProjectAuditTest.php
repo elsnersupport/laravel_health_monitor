@@ -1,8 +1,8 @@
 <?php
 
-namespace Elsner\AiWatcher\Tests;
+namespace Elsner\HealthMonitor\Tests;
 
-use Elsner\AiWatcher\Services\CodeScanner;
+use Elsner\HealthMonitor\Services\CodeScanner;
 use Illuminate\Support\Facades\Http;
 
 class ProjectAuditTest extends TestCase
@@ -21,7 +21,7 @@ class ProjectAuditTest extends TestCase
     {
         parent::setUp();
 
-        $this->playground = sys_get_temp_dir().'/ai-watcher-scan-'.uniqid();
+        $this->playground = sys_get_temp_dir().'/health-monitor-scan-'.uniqid();
         mkdir($this->playground.'/app', 0777, true);
         mkdir($this->playground.'/storage/app', 0777, true);
         mkdir($this->playground.'/public', 0777, true);
@@ -114,7 +114,7 @@ class ProjectAuditTest extends TestCase
             'api.github.com/*' => Http::response($this->githubPayload()),
         ]);
 
-        $this->get('/laravel-ai-monitor/audit')
+        $this->get('/laravel-health-monitor/audit')
             ->assertStatus(200)
             ->assertSee('Project Audit')
             ->assertSee('Code scan')
@@ -129,7 +129,7 @@ class ProjectAuditTest extends TestCase
             'api.github.com/*' => Http::response($this->githubPayload()),
         ]);
 
-        $this->get('/laravel-ai-monitor/audit?format=json')
+        $this->get('/laravel-health-monitor/audit?format=json')
             ->assertStatus(200)
             ->assertJsonStructure([
                 'score', 'status',
@@ -140,7 +140,7 @@ class ProjectAuditTest extends TestCase
 
     public function test_advisories_filtered_by_installed_version()
     {
-        $auditor = app(\Elsner\AiWatcher\Services\ProjectAuditor::class);
+        $auditor = app(\Elsner\HealthMonitor\Services\ProjectAuditor::class);
         $method = new \ReflectionMethod($auditor, 'advisoryAffects');
         $method->setAccessible(true);
 
@@ -174,7 +174,7 @@ class ProjectAuditTest extends TestCase
             'api.github.com/*' => Http::response($this->githubPayload()),
         ]);
 
-        $response = $this->get('/laravel-ai-monitor/audit?format=json');
+        $response = $this->get('/laravel-health-monitor/audit?format=json');
 
         $response->assertStatus(200);
         $data = $response->json();

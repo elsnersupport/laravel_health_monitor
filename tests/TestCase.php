@@ -1,23 +1,23 @@
 <?php
 
-namespace Elsner\AiWatcher\Tests;
+namespace Elsner\HealthMonitor\Tests;
 
-use Elsner\AiWatcher\AiWatcherServiceProvider;
+use Elsner\HealthMonitor\HealthMonitorServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 abstract class TestCase extends Orchestra
 {
     protected function getPackageProviders($app)
     {
-        return [AiWatcherServiceProvider::class];
+        return [HealthMonitorServiceProvider::class];
     }
 
     protected function getEnvironmentSetUp($app)
     {
         $app['config']->set('cache.default', 'array');
-        $app['config']->set('ai-watcher.cache.ttl', 0);
-        $app['config']->set('ai-watcher.github_token', null);
-        $app['config']->set('ai-watcher.ai.api_key', null);
+        $app['config']->set('health-monitor.cache.ttl', 0);
+        $app['config']->set('health-monitor.github_token', null);
+        $app['config']->set('health-monitor.ai.api_key', null);
     }
 
     /**

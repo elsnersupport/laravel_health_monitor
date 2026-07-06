@@ -1,8 +1,8 @@
 <?php
 
-namespace Elsner\AiWatcher\Services;
+namespace Elsner\HealthMonitor\Services;
 
-use Elsner\AiWatcher\Support\HealthReport;
+use Elsner\HealthMonitor\Support\HealthReport;
 use Illuminate\Support\Facades\Http;
 
 /**
@@ -22,7 +22,7 @@ class AiVerdict
      */
     public function enabled()
     {
-        $key = config('ai-watcher.ai.api_key');
+        $key = config('health-monitor.ai.api_key');
 
         return ! empty($key);
     }
@@ -43,14 +43,14 @@ class AiVerdict
 
         try {
             $response = Http::withHeaders([
-                'x-api-key' => config('ai-watcher.ai.api_key'),
+                'x-api-key' => config('health-monitor.ai.api_key'),
                 'anthropic-version' => self::API_VERSION,
                 'content-type' => 'application/json',
             ])
-                ->timeout(max(30, (int) config('ai-watcher.http.timeout', 15)))
+                ->timeout(max(30, (int) config('health-monitor.http.timeout', 15)))
                 ->post(self::ENDPOINT, [
-                    'model' => config('ai-watcher.ai.model', 'claude-opus-4-8'),
-                    'max_tokens' => (int) config('ai-watcher.ai.max_tokens', 1024),
+                    'model' => config('health-monitor.ai.model', 'claude-opus-4-8'),
+                    'max_tokens' => (int) config('health-monitor.ai.max_tokens', 1024),
                     'system' => 'You are a senior Laravel developer reviewing package health data. '
                         .'Give a direct 2-4 sentence verdict: should the team install this package? '
                         .'Mention the strongest signal for and the biggest risk (if any). '

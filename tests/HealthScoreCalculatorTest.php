@@ -1,8 +1,8 @@
 <?php
 
-namespace Elsner\AiWatcher\Tests;
+namespace Elsner\HealthMonitor\Tests;
 
-use Elsner\AiWatcher\Services\HealthScoreCalculator;
+use Elsner\HealthMonitor\Services\HealthScoreCalculator;
 
 class HealthScoreCalculatorTest extends TestCase
 {

@@ -1,11 +1,11 @@
 <?php
 
-namespace Elsner\AiWatcher\Console;
+namespace Elsner\HealthMonitor\Console;
 
-use Elsner\AiWatcher\Exceptions\PackageNotFoundException;
-use Elsner\AiWatcher\Services\AiVerdict;
-use Elsner\AiWatcher\Services\PackageHealthAnalyzer;
-use Elsner\AiWatcher\Support\HealthReport;
+use Elsner\HealthMonitor\Exceptions\PackageNotFoundException;
+use Elsner\HealthMonitor\Services\AiVerdict;
+use Elsner\HealthMonitor\Services\PackageHealthAnalyzer;
+use Elsner\HealthMonitor\Support\HealthReport;
 use Illuminate\Console\Command;
 
 class PackageHealthCommand extends Command
@@ -63,7 +63,7 @@ class PackageHealthCommand extends Command
             if ($ai->enabled()) {
                 $report->aiVerdict = $ai->verdict($report);
             } elseif (! $this->option('json')) {
-                $this->warn('AI verdict skipped: set AI_WATCHER_ANTHROPIC_KEY (or ANTHROPIC_API_KEY) to enable it.');
+                $this->warn('AI verdict skipped: set HEALTH_MONITOR_ANTHROPIC_KEY (or ANTHROPIC_API_KEY) to enable it.');
             }
         }
 
@@ -216,9 +216,9 @@ class PackageHealthCommand extends Command
 
         $color = 'red';
 
-        if ($score >= (int) config('ai-watcher.thresholds.healthy', 80)) {
+        if ($score >= (int) config('health-monitor.thresholds.healthy', 80)) {
             $color = 'green';
-        } elseif ($score >= (int) config('ai-watcher.thresholds.caution', 60)) {
+        } elseif ($score >= (int) config('health-monitor.thresholds.caution', 60)) {
             $color = 'yellow';
         }
 
@@ -237,11 +237,11 @@ class PackageHealthCommand extends Command
             return 'red';
         }
 
-        if ($score >= (int) config('ai-watcher.thresholds.healthy', 80)) {
+        if ($score >= (int) config('health-monitor.thresholds.healthy', 80)) {
             return 'green';
         }
 
-        if ($score >= (int) config('ai-watcher.thresholds.caution', 60)) {
+        if ($score >= (int) config('health-monitor.thresholds.caution', 60)) {
             return 'yellow';
         }
 

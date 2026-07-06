@@ -1,6 +1,6 @@
-@extends('ai-watcher::layout')
+@extends('health-monitor::layout')
 
-@section('title', 'Laravel AI Monitor — Package Health')
+@section('title', 'Laravel Health Monitor — Package Health')
 
 @section('content')
     @if (! empty($error))
@@ -13,18 +13,18 @@
             <p>Checks every installed package against the Packagist security-advisory database, health-scores your
                direct requirements, and scans your application code for malware indicators and hygiene problems.</p>
         </div>
-        <a class="btn audit" style="text-decoration:none;" href="{{ route('ai-watcher.audit') }}">Run project audit</a>
+        <a class="btn audit" style="text-decoration:none;" href="{{ route('health-monitor.audit') }}">Run project audit</a>
     </div>
 
     <div class="card">
         <h2>Check any package</h2>
-        <form class="search-form" method="GET" action="{{ route('ai-watcher.check') }}">
-            <input type="text" name="package" id="aiw-package" aria-label="Package name"
+        <form class="search-form" method="GET" action="{{ route('health-monitor.check') }}">
+            <input type="text" name="package" id="lhm-package" aria-label="Package name"
                    placeholder="vendor/package — e.g. spatie/laravel-permission" required
                    pattern="[A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-]+">
-            <label class="laravel-field" for="aiw-laravel">
+            <label class="laravel-field" for="lhm-laravel">
                 Laravel
-                <input type="text" name="laravel" id="aiw-laravel" value="{{ $laravelVersion }}" placeholder="12">
+                <input type="text" name="laravel" id="lhm-laravel" value="{{ $laravelVersion }}" placeholder="12">
             </label>
             @if ($aiAvailable)
                 <label class="opt"><input type="checkbox" name="ai" value="1"> AI verdict</label>
@@ -38,15 +38,15 @@
         <div class="pkg-toolbar">
             <h2>Installed in this project ({{ count($packages) }})</h2>
             <div class="view-toggle" role="group" aria-label="View mode">
-                <button type="button" id="aiw-view-list" class="active" aria-label="List view">☰ List</button>
-                <button type="button" id="aiw-view-grid" aria-label="Grid view">▦ Grid</button>
+                <button type="button" id="lhm-view-list" class="active" aria-label="List view">☰ List</button>
+                <button type="button" id="lhm-view-grid" aria-label="Grid view">▦ Grid</button>
             </div>
         </div>
 
         @if (count($packages) === 0)
             <p style="color: var(--muted); font-size: 14px;">No composer.lock found in the application root.</p>
         @else
-            <table class="pkg-table" id="aiw-pkg-list">
+            <table class="pkg-table" id="lhm-pkg-list">
                 <thead>
                 <tr>
                     <th>Package</th>
@@ -75,7 +75,7 @@
                         <td>
                             @if (empty($package['local']))
                                 <a class="check-link"
-                                   href="{{ route('ai-watcher.check', ['package' => $package['name'], 'laravel' => $laravelVersion]) }}">
+                                   href="{{ route('health-monitor.check', ['package' => $package['name'], 'laravel' => $laravelVersion]) }}">
                                     Check health →
                                 </a>
                             @else
@@ -87,7 +87,7 @@
                 </tbody>
             </table>
 
-            <div class="pkg-grid" id="aiw-pkg-grid" hidden>
+            <div class="pkg-grid" id="lhm-pkg-grid" hidden>
                 @foreach ($packages as $package)
                     <div class="pkg-card">
                         <div class="pkg-card-name">{{ $package['name'] }}</div>
@@ -107,7 +107,7 @@
                         <div class="pkg-card-action">
                             @if (empty($package['local']))
                                 <a class="check-link"
-                                   href="{{ route('ai-watcher.check', ['package' => $package['name'], 'laravel' => $laravelVersion]) }}">
+                                   href="{{ route('health-monitor.check', ['package' => $package['name'], 'laravel' => $laravelVersion]) }}">
                                     Check health →
                                 </a>
                             @else
@@ -120,10 +120,10 @@
 
             <script>
                 (function () {
-                    var list = document.getElementById('aiw-pkg-list');
-                    var grid = document.getElementById('aiw-pkg-grid');
-                    var btnList = document.getElementById('aiw-view-list');
-                    var btnGrid = document.getElementById('aiw-view-grid');
+                    var list = document.getElementById('lhm-pkg-list');
+                    var grid = document.getElementById('lhm-pkg-grid');
+                    var btnList = document.getElementById('lhm-view-list');
+                    var btnGrid = document.getElementById('lhm-view-grid');
 
                     function apply(view) {
                         var isGrid = view === 'grid';
@@ -131,14 +131,14 @@
                         grid.hidden = !isGrid;
                         btnList.classList.toggle('active', !isGrid);
                         btnGrid.classList.toggle('active', isGrid);
-                        try { localStorage.setItem('aiw-view', view); } catch (e) {}
+                        try { localStorage.setItem('lhm-view', view); } catch (e) {}
                     }
 
                     btnList.addEventListener('click', function () { apply('list'); });
                     btnGrid.addEventListener('click', function () { apply('grid'); });
 
                     var saved = null;
-                    try { saved = localStorage.getItem('aiw-view'); } catch (e) {}
+                    try { saved = localStorage.getItem('lhm-view'); } catch (e) {}
                     if (saved === 'grid') { apply('grid'); }
                 })();
             </script>

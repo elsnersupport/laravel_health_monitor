@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Laravel AI Monitor')</title>
+    <title>@yield('title', 'Laravel Health Monitor')</title>
     <style>
         :root {
             --bg: #f1f5f9;
@@ -253,14 +253,14 @@
 <div class="wrap">
     <div class="masthead">
         <div class="logo">❤️‍🩹</div>
-        <h1>Laravel AI Monitor</h1>
+        <h1>Laravel Health Monitor</h1>
     </div>
     <p class="tagline">Check the health of any PHP/Laravel package — installed or not — before you trust it.</p>
 
     @yield('content')
 
     <div class="footer">
-        laravel-ai-monitor · live data from Packagist + GitHub · also available as <code>php artisan package:health vendor/package</code>
+        laravel-health-monitor · live data from Packagist + GitHub · also available as <code>php artisan package:health vendor/package</code>
     </div>
 </div>
 </body>

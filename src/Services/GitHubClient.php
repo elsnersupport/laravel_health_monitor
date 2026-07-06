@@ -1,6 +1,6 @@
 <?php
 
-namespace Elsner\AiWatcher\Services;
+namespace Elsner\HealthMonitor\Services;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -29,10 +29,10 @@ class GitHubClient
         $data = $this->cached('repo:'.$slug, $fresh, function () use ($slug) {
             $request = Http::withHeaders([
                 'Accept' => 'application/vnd.github+json',
-                'User-Agent' => 'laravel-ai-watcher',
-            ])->timeout((int) config('ai-watcher.http.timeout', 15));
+                'User-Agent' => 'laravel-health-monitor',
+            ])->timeout((int) config('health-monitor.http.timeout', 15));
 
-            $token = config('ai-watcher.github_token');
+            $token = config('health-monitor.github_token');
 
             if (! empty($token)) {
                 $request = $request->withToken($token);
@@ -91,8 +91,8 @@ class GitHubClient
      */
     protected function cached($key, $fresh, $callback)
     {
-        $ttl = (int) config('ai-watcher.cache.ttl', 3600);
-        $cacheKey = config('ai-watcher.cache.prefix', 'ai-watcher').':'.$key;
+        $ttl = (int) config('health-monitor.cache.ttl', 3600);
+        $cacheKey = config('health-monitor.cache.prefix', 'health-monitor').':'.$key;
 
         if ($fresh || $ttl <= 0) {
             Cache::forget($cacheKey);

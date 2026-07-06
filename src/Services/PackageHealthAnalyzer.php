@@ -1,9 +1,9 @@
 <?php
 
-namespace Elsner\AiWatcher\Services;
+namespace Elsner\HealthMonitor\Services;
 
 use DateTime;
-use Elsner\AiWatcher\Support\HealthReport;
+use Elsner\HealthMonitor\Support\HealthReport;
 
 class PackageHealthAnalyzer
 {
@@ -45,7 +45,7 @@ class PackageHealthAnalyzer
      * @param  bool  $withAlternatives
      * @return HealthReport
      *
-     * @throws \Elsner\AiWatcher\Exceptions\PackageNotFoundException
+     * @throws \Elsner\HealthMonitor\Exceptions\PackageNotFoundException
      */
     public function analyze($package, $laravel = null, $fresh = false, $withAlternatives = true)
     {
@@ -168,11 +168,11 @@ class PackageHealthAnalyzer
             return 'Abandoned / Avoid';
         }
 
-        if ($overall >= (int) config('ai-watcher.thresholds.healthy', 80)) {
+        if ($overall >= (int) config('health-monitor.thresholds.healthy', 80)) {
             return 'Active / Safe';
         }
 
-        if ($overall >= (int) config('ai-watcher.thresholds.caution', 60)) {
+        if ($overall >= (int) config('health-monitor.thresholds.caution', 60)) {
             return 'Aging / Caution';
         }
 
@@ -195,11 +195,11 @@ class PackageHealthAnalyzer
             return 'The GitHub repository is archived — no future updates. Plan a migration.';
         }
 
-        if ($report->overallScore >= (int) config('ai-watcher.thresholds.healthy', 80)) {
+        if ($report->overallScore >= (int) config('health-monitor.thresholds.healthy', 80)) {
             return 'Healthy and actively maintained. Safe to install.';
         }
 
-        if ($report->overallScore >= (int) config('ai-watcher.thresholds.caution', 60)) {
+        if ($report->overallScore >= (int) config('health-monitor.thresholds.caution', 60)) {
             return 'Usable, but shows signs of slowing down. Review recent activity before committing.';
         }
 

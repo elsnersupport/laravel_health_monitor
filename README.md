@@ -1,4 +1,4 @@
-# Laravel AI Watcher
+# Laravel Health Monitor
 
 **Check the health of any PHP/Laravel package before you install it.**
 
@@ -50,7 +50,7 @@ php artisan package:health spatie/laravel-permission --laravel=10
 - 💡 **Smart alternatives** — similar packages ranked by usage
 - 🤖 **Optional AI verdict** — a short Claude-written recommendation (bring your own Anthropic API key; everything else works without one)
 - ⚙️ **JSON output + `--min-score` gate** — drop it straight into CI/CD pipelines
-- 🌐 **Web dashboard** — visit `/laravel-ai-monitor` in your app to check any package in the browser and audit everything already installed in your project
+- 🌐 **Web dashboard** — visit `/laravel-health-monitor` in your app to check any package in the browser and audit everything already installed in your project
 - 🛡 **Full project audit** — one click checks *every* installed package for known CVEs and abandonment, health-scores your direct requirements, and **scans your application code for malware indicators** (webshells, obfuscated eval chains, PHP dropped in storage/uploads) plus hygiene problems (debug mode in production, exposed `.env`/`.git`)
 - 🚀 **Simple installation** — one composer require, zero configuration required
 
@@ -70,13 +70,13 @@ php artisan package:health spatie/laravel-permission --laravel=10
 ## Installation
 
 ```bash
-composer require elsner/laravel-ai-watcher --dev
+composer require elsner/laravel-health-monitor --dev
 ```
 
 The service provider is auto-discovered. Optionally publish the config:
 
 ```bash
-php artisan vendor:publish --tag=ai-watcher-config
+php artisan vendor:publish --tag=health-monitor-config
 ```
 
 ## Usage
@@ -106,7 +106,7 @@ php artisan package:health spatie/laravel-permission --fresh
 Once the package is installed, open:
 
 ```
-https://your-app.test/laravel-ai-monitor
+https://your-app.test/laravel-health-monitor
 ```
 
 You get a browser dashboard that:
@@ -114,7 +114,7 @@ You get a browser dashboard that:
 - **Checks any package on Packagist** — type any `vendor/package` (not just Laravel packages), pick a Laravel version, and get the full health report: score badge, 5 dimension bars, live metrics, compatibility answer, security advisories, alternatives and sources.
 - **Lists every package installed in your project** — read from your app's `composer.lock`, with direct/dev requirements flagged and a one-click "Check health" link per package.
 - **Runs a full project audit** — packages, code and hygiene in one report (see below).
-- **Serves JSON too** — append `&format=json` to `/laravel-ai-monitor/check?package=vendor/package` for machine-readable output.
+- **Serves JSON too** — append `&format=json` to `/laravel-health-monitor/check?package=vendor/package` for machine-readable output.
 
 ![Dashboard — check any package and see everything installed in your project](docs/dashboard.png)
 
@@ -122,32 +122,32 @@ Click **Check health** on any package (installed or not) for the full report:
 
 ![Health report — score, dimensions, live metrics, compatibility and alternatives](docs/report.png)
 
-Configure it in `config/ai-watcher.php`:
+Configure it in `config/health-monitor.php`:
 
 ```php
 'web' => [
-    'enabled' => env('AI_WATCHER_WEB_ENABLED', true), // disable the routes entirely
-    'path' => env('AI_WATCHER_WEB_PATH', 'laravel-ai-monitor'), // URL prefix
+    'enabled' => env('HEALTH_MONITOR_WEB_ENABLED', true), // disable the routes entirely
+    'path' => env('HEALTH_MONITOR_WEB_PATH', 'laravel-health-monitor'), // URL prefix
     'middleware' => ['web'], // add 'auth' to restrict access
 ],
 ```
 
-> **Tip:** in production, either disable the dashboard (`AI_WATCHER_WEB_ENABLED=false`) or add auth middleware — the page reveals your dependency list and audit results.
+> **Tip:** in production, either disable the dashboard (`HEALTH_MONITOR_WEB_ENABLED=false`) or add auth middleware — the page reveals your dependency list and audit results.
 
 The views are publishable if you want to restyle them:
 
 ```bash
-php artisan vendor:publish --tag=ai-watcher-views
+php artisan vendor:publish --tag=health-monitor-views
 ```
 
 ## Full project audit (packages + code + malware scan)
 
-Click **Run project audit** on the dashboard (or open `/laravel-ai-monitor/audit`) and the package audits your whole application in four steps:
+Click **Run project audit** on the dashboard (or open `/laravel-health-monitor/audit`) and the package audits your whole application in four steps:
 
 ![Project audit — vulnerable packages, dependency health, malware scan and hygiene checks](docs/audit.png)
 
 1. **All installed packages checked for known vulnerabilities** — every entry in your `composer.lock` is checked against the Packagist security-advisory database (batched, one HTTP request per 50 packages) and for abandoned flags.
-2. **Direct requirements health-scored** — each package you explicitly require gets the full 0–100 health analysis, listed worst-first so you see what needs attention. Capped by `ai-watcher.audit.max_health_checks` (default 25) to respect GitHub's 60 req/hour unauthenticated limit — set `AI_WATCHER_GITHUB_TOKEN` to raise it.
+2. **Direct requirements health-scored** — each package you explicitly require gets the full 0–100 health analysis, listed worst-first so you see what needs attention. Capped by `health-monitor.audit.max_health_checks` (default 25) to respect GitHub's 60 req/hour unauthenticated limit — set `HEALTH_MONITOR_GITHUB_TOKEN` to raise it.
 3. **Code scan for malware indicators** — your `app/`, `config/`, `routes/`, `public/`, `storage/app` … directories are scanned for:
    - obfuscated `eval(base64_decode(...))` / `gzinflate` / `str_rot13` payload chains
    - `eval()`, `assert()`, `system()`, `exec()` fed by `$_GET`/`$_POST`/`$_REQUEST` input (backdoors/webshells)
@@ -157,13 +157,13 @@ Click **Run project audit** on the dashboard (or open `/laravel-ai-monitor/audit
    - heavy hex obfuscation and suspicious base64 blobs
 4. **Project hygiene** — `APP_DEBUG` on outside local, missing `APP_KEY`, `.env` or `.git` exposed in the public web root, missing `composer.lock`.
 
-Everything is condensed into **one 0–100 project score**. JSON output for CI: `/laravel-ai-monitor/audit?format=json`; force live data with `?fresh=1`.
+Everything is condensed into **one 0–100 project score**. JSON output for CI: `/laravel-health-monitor/audit?format=json`; force live data with `?fresh=1`.
 
-Tune the scan in `config/ai-watcher.php`:
+Tune the scan in `config/health-monitor.php`:
 
 ```php
 'audit' => [
-    'max_health_checks' => env('AI_WATCHER_AUDIT_HEALTH_CHECKS', 25),
+    'max_health_checks' => env('HEALTH_MONITOR_AUDIT_HEALTH_CHECKS', 25),
     'scan' => [
         'paths' => ['app', 'bootstrap', 'config', 'database', 'routes', 'resources', 'public', 'storage/app'],
         'exclude' => ['vendor', 'node_modules', 'storage/framework', 'bootstrap/cache'],
@@ -218,11 +218,11 @@ All settings are environment-driven — publishing the config file is optional.
 
 | Env variable | Purpose | Default |
 | --- | --- | --- |
-| `AI_WATCHER_GITHUB_TOKEN` (or `GITHUB_TOKEN`) | Raises GitHub API rate limit from 60 to 5000 req/h | none |
-| `AI_WATCHER_ANTHROPIC_KEY` (or `ANTHROPIC_API_KEY`) | Enables the `--ai` verdict | none |
-| `AI_WATCHER_AI_MODEL` | Claude model for the verdict | `claude-opus-4-8` |
-| `AI_WATCHER_CACHE_TTL` | API response cache in seconds (0 disables) | `3600` |
-| `AI_WATCHER_HTTP_TIMEOUT` | HTTP timeout in seconds | `15` |
+| `HEALTH_MONITOR_GITHUB_TOKEN` (or `GITHUB_TOKEN`) | Raises GitHub API rate limit from 60 to 5000 req/h | none |
+| `HEALTH_MONITOR_ANTHROPIC_KEY` (or `ANTHROPIC_API_KEY`) | Enables the `--ai` verdict | none |
+| `HEALTH_MONITOR_AI_MODEL` | Claude model for the verdict | `claude-opus-4-8` |
+| `HEALTH_MONITOR_CACHE_TTL` | API response cache in seconds (0 disables) | `3600` |
+| `HEALTH_MONITOR_HTTP_TIMEOUT` | HTTP timeout in seconds | `15` |
 
 ## Step-by-step: using the plugin day to day
 
@@ -347,7 +347,7 @@ Each dimension is scored 0–100 from live data, then combined with these weight
 - **60–79** → `Aging / Caution`
 - **0–59** → `Risky / Avoid`
 
-Thresholds and weights live in `config/ai-watcher.php`.
+Thresholds and weights live in `config/health-monitor.php`.
 
 ## Testing
 

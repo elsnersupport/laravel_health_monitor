@@ -1,6 +1,6 @@
 <?php
 
-namespace Elsner\AiWatcher\Services;
+namespace Elsner\HealthMonitor\Services;
 
 /**
  * Reads the host application's composer.lock / composer.json so the

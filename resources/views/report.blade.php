@@ -1,6 +1,6 @@
-@extends('ai-watcher::layout')
+@extends('health-monitor::layout')
 
-@section('title', $report->package.' — '.$report->overallScore.'/100 — Laravel AI Monitor')
+@section('title', $report->package.' — '.$report->overallScore.'/100 — Laravel Health Monitor')
 
 @php
     $dimensions = [
@@ -18,7 +18,7 @@
 @endphp
 
 @section('content')
-    <a class="back" href="{{ route('ai-watcher.index') }}">← All packages</a>
+    <a class="back" href="{{ route('health-monitor.index') }}">← All packages</a>
 
     <div class="card">
         <div class="report-head">
@@ -139,7 +139,7 @@
                     <div class="h warn">💡 Alternatives <span style="color:#9ca3af; font-weight:400;">(similar packages, by usage)</span></div>
                     @foreach ($report->alternatives as $alternative)
                         <div class="alt-row">
-                            <a class="n" href="{{ route('ai-watcher.check', ['package' => $alternative['name'], 'laravel' => $laravel]) }}">{{ $alternative['name'] }}</a>
+                            <a class="n" href="{{ route('health-monitor.check', ['package' => $alternative['name'], 'laravel' => $laravel]) }}">{{ $alternative['name'] }}</a>
                             <span class="d">{{ number_format((int) $alternative['downloads']) }} downloads</span>
                         </div>
                     @endforeach

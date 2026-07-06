@@ -1,12 +1,12 @@
 <?php
 
-namespace Elsner\AiWatcher\Http\Controllers;
+namespace Elsner\HealthMonitor\Http\Controllers;
 
-use Elsner\AiWatcher\Exceptions\PackageNotFoundException;
-use Elsner\AiWatcher\Services\AiVerdict;
-use Elsner\AiWatcher\Services\InstalledPackages;
-use Elsner\AiWatcher\Services\PackageHealthAnalyzer;
-use Elsner\AiWatcher\Services\ProjectAuditor;
+use Elsner\HealthMonitor\Exceptions\PackageNotFoundException;
+use Elsner\HealthMonitor\Services\AiVerdict;
+use Elsner\HealthMonitor\Services\InstalledPackages;
+use Elsner\HealthMonitor\Services\PackageHealthAnalyzer;
+use Elsner\HealthMonitor\Services\ProjectAuditor;
 use Illuminate\Http\Request;
 
 class HealthDashboardController
@@ -18,7 +18,7 @@ class HealthDashboardController
      */
     public function index(Request $request, InstalledPackages $installed)
     {
-        return view('ai-watcher::dashboard', [
+        return view('health-monitor::dashboard', [
             'packages' => $installed->all(),
             'laravelVersion' => $this->laravelMajor(),
             'aiAvailable' => app(AiVerdict::class)->enabled(),
@@ -58,7 +58,7 @@ class HealthDashboardController
             return response()->json($report->toArray());
         }
 
-        return view('ai-watcher::report', [
+        return view('health-monitor::report', [
             'report' => $report,
             'laravel' => $laravel,
             'statusLevel' => $this->statusLevel($report->overallScore, $report->abandoned),
@@ -84,7 +84,7 @@ class HealthDashboardController
             return response()->json($result);
         }
 
-        return view('ai-watcher::audit', [
+        return view('health-monitor::audit', [
             'audit' => $result,
             'laravel' => $laravel,
             'statusLevel' => $this->statusLevel($result['score'], $result['summary']['code_critical'] > 0),
@@ -102,7 +102,7 @@ class HealthDashboardController
             return response()->json(['error' => $message], $status);
         }
 
-        return redirect()->route('ai-watcher.index', ['error' => $message]);
+        return redirect()->route('health-monitor.index', ['error' => $message]);
     }
 
     /**
@@ -143,11 +143,11 @@ class HealthDashboardController
             return 'risky';
         }
 
-        if ($score >= (int) config('ai-watcher.thresholds.healthy', 80)) {
+        if ($score >= (int) config('health-monitor.thresholds.healthy', 80)) {
             return 'healthy';
         }
 
-        if ($score >= (int) config('ai-watcher.thresholds.caution', 60)) {
+        if ($score >= (int) config('health-monitor.thresholds.caution', 60)) {
             return 'caution';
         }
 

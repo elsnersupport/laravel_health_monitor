@@ -1,6 +1,6 @@
-@extends('ai-watcher::layout')
+@extends('health-monitor::layout')
 
-@section('title', 'Project Audit — '.$audit['score'].'/100 — Laravel AI Monitor')
+@section('title', 'Project Audit — '.$audit['score'].'/100 — Laravel Health Monitor')
 
 @php
     $summary = $audit['summary'];
@@ -9,14 +9,14 @@
     $ringColor = $ringColors[$statusLevel];
     $circumference = 2 * M_PI * 56;
     $pill = function ($score) {
-        if ($score >= (int) config('ai-watcher.thresholds.healthy', 80)) return 'healthy';
-        if ($score >= (int) config('ai-watcher.thresholds.caution', 60)) return 'caution';
+        if ($score >= (int) config('health-monitor.thresholds.healthy', 80)) return 'healthy';
+        if ($score >= (int) config('health-monitor.thresholds.caution', 60)) return 'caution';
         return 'risky';
     };
 @endphp
 
 @section('content')
-    <a class="back" href="{{ route('ai-watcher.index') }}">← Dashboard</a>
+    <a class="back" href="{{ route('health-monitor.index') }}">← Dashboard</a>
 
     <div class="card">
         <div class="report-head">
@@ -74,7 +74,7 @@
                         <div class="f-advice">• {{ $title }}</div>
                     @endforeach
                     <div class="f-advice" style="margin-top:4px;">
-                        <a href="{{ route('ai-watcher.check', ['package' => $package['name'], 'laravel' => $laravel]) }}">Full health report →</a>
+                        <a href="{{ route('health-monitor.check', ['package' => $package['name'], 'laravel' => $laravel]) }}">Full health report →</a>
                     </div>
                 </div>
             @endforeach
@@ -117,7 +117,7 @@
                         <td>{{ $package['latest_version'] !== null ? $package['latest_version'] : '—' }}</td>
                         <td><span class="score-pill {{ $pill($package['score']) }}">{{ $package['score'] }}/100</span></td>
                         <td class="desc">{{ $package['status'] }}</td>
-                        <td><a class="check-link" href="{{ route('ai-watcher.check', ['package' => $package['name'], 'laravel' => $laravel]) }}">Details →</a></td>
+                        <td><a class="check-link" href="{{ route('health-monitor.check', ['package' => $package['name'], 'laravel' => $laravel]) }}">Details →</a></td>
                     </tr>
                 @endforeach
                 </tbody>
@@ -126,7 +126,7 @@
 
         @if ($summary['health_skipped'] > 0)
             <p class="note">{{ $summary['health_skipped'] }} more direct package(s) skipped to respect API rate limits —
-                raise <code>ai-watcher.audit.max_health_checks</code> (and set a GitHub token) to score them all.</p>
+                raise <code>health-monitor.audit.max_health_checks</code> (and set a GitHub token) to score them all.</p>
         @endif
 
         @if (count($audit['health_errors']) > 0)
@@ -161,7 +161,7 @@
         @endif
 
         @if ($scan['truncated'])
-            <p class="note">⚠ Scan stopped at the configured file limit — raise <code>ai-watcher.audit.scan.max_files</code> for full coverage.</p>
+            <p class="note">⚠ Scan stopped at the configured file limit — raise <code>health-monitor.audit.scan.max_files</code> for full coverage.</p>
         @endif
 
         <p class="note">Heuristic scan — findings are leads to review, and a clean result is not a guarantee.
@@ -181,8 +181,8 @@
     </div>
 
     <p class="note" style="text-align:center;">
-        Results are cached for {{ (int) config('ai-watcher.cache.ttl', 3600) }}s ·
-        <a href="{{ route('ai-watcher.audit', ['fresh' => 1, 'laravel' => $laravel]) }}">Re-run with fresh data</a> ·
-        <a href="{{ route('ai-watcher.audit', ['format' => 'json', 'laravel' => $laravel]) }}">JSON</a>
+        Results are cached for {{ (int) config('health-monitor.cache.ttl', 3600) }}s ·
+        <a href="{{ route('health-monitor.audit', ['fresh' => 1, 'laravel' => $laravel]) }}">Re-run with fresh data</a> ·
+        <a href="{{ route('health-monitor.audit', ['format' => 'json', 'laravel' => $laravel]) }}">JSON</a>
     </p>
 @endsection

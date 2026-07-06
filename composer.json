@@ -1,5 +1,5 @@
 {
-    "name": "elsner/laravel-ai-watcher",
+    "name": "elsner/laravel-health-monitor",
     "description": "Check the health of any PHP/Laravel package before you install it. Health score, Laravel compatibility check, alternatives and optional AI verdict — powered by live Packagist + GitHub data.",
     "keywords": [
         "laravel",
@@ -36,18 +36,18 @@
     },
     "autoload": {
         "psr-4": {
-            "Elsner\\AiWatcher\\": "src/"
+            "Elsner\\HealthMonitor\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Elsner\\AiWatcher\\Tests\\": "tests/"
+            "Elsner\\HealthMonitor\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Elsner\\AiWatcher\\AiWatcherServiceProvider"
+                "Elsner\\HealthMonitor\\HealthMonitorServiceProvider"
             ]
         }
     },

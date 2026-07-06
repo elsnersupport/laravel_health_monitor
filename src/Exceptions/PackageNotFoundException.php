@@ -1,6 +1,6 @@
 <?php
 
-namespace Elsner\AiWatcher\Exceptions;
+namespace Elsner\HealthMonitor\Exceptions;
 
 use RuntimeException;
 

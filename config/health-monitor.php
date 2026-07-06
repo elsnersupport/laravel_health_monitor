@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'github_token' => env('AI_WATCHER_GITHUB_TOKEN', env('GITHUB_TOKEN')),
+    'github_token' => env('HEALTH_MONITOR_GITHUB_TOKEN', env('GITHUB_TOKEN')),
 
     /*
     |--------------------------------------------------------------------------
@@ -27,8 +27,8 @@ return [
     */
 
     'ai' => [
-        'api_key' => env('AI_WATCHER_ANTHROPIC_KEY', env('ANTHROPIC_API_KEY')),
-        'model' => env('AI_WATCHER_AI_MODEL', 'claude-opus-4-8'),
+        'api_key' => env('HEALTH_MONITOR_ANTHROPIC_KEY', env('ANTHROPIC_API_KEY')),
+        'model' => env('HEALTH_MONITOR_AI_MODEL', 'claude-opus-4-8'),
         'max_tokens' => 1024,
     ],
 
@@ -39,7 +39,7 @@ return [
     */
 
     'http' => [
-        'timeout' => env('AI_WATCHER_HTTP_TIMEOUT', 15),
+        'timeout' => env('HEALTH_MONITOR_HTTP_TIMEOUT', 15),
         'retries' => 2,
     ],
 
@@ -55,8 +55,8 @@ return [
     */
 
     'cache' => [
-        'ttl' => env('AI_WATCHER_CACHE_TTL', 3600), // seconds
-        'prefix' => 'ai-watcher',
+        'ttl' => env('HEALTH_MONITOR_CACHE_TTL', 3600), // seconds
+        'prefix' => 'health-monitor',
     ],
 
     /*
@@ -92,15 +92,15 @@ return [
     |
     | When enabled, the package registers a browser dashboard where you can
     | check the health of any package and see every package installed in
-    | this application. Visit /laravel-ai-monitor (configurable below).
+    | this application. Visit /laravel-health-monitor (configurable below).
     |
     | Add auth middleware (e.g. ['web', 'auth']) to restrict access.
     |
     */
 
     'web' => [
-        'enabled' => env('AI_WATCHER_WEB_ENABLED', true),
-        'path' => env('AI_WATCHER_WEB_PATH', 'laravel-ai-monitor'),
+        'enabled' => env('HEALTH_MONITOR_WEB_ENABLED', true),
+        'path' => env('HEALTH_MONITOR_WEB_PATH', 'laravel-health-monitor'),
         'middleware' => ['web'],
     ],
 
@@ -109,7 +109,7 @@ return [
     | Project Audit
     |--------------------------------------------------------------------------
     |
-    | The /laravel-ai-monitor/audit page checks every installed package
+    | The /laravel-health-monitor/audit page checks every installed package
     | against the Packagist security-advisory database, gives your direct
     | requirements a full health score, and scans your application code
     | for malware indicators.
@@ -124,7 +124,7 @@ return [
     */
 
     'audit' => [
-        'max_health_checks' => env('AI_WATCHER_AUDIT_HEALTH_CHECKS', 25),
+        'max_health_checks' => env('HEALTH_MONITOR_AUDIT_HEALTH_CHECKS', 25),
 
         'scan' => [
             'paths' => [

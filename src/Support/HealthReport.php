@@ -1,6 +1,6 @@
 <?php
 
-namespace Elsner\AiWatcher\Support;
+namespace Elsner\HealthMonitor\Support;
 
 use Illuminate\Contracts\Support\Arrayable;
 use JsonSerializable;

@@ -1,8 +1,8 @@
 <?php
 
-namespace Elsner\AiWatcher\Tests;
+namespace Elsner\HealthMonitor\Tests;
 
-use Elsner\AiWatcher\Services\CompatibilityChecker;
+use Elsner\HealthMonitor\Services\CompatibilityChecker;
 
 class CompatibilityCheckerTest extends TestCase
 {

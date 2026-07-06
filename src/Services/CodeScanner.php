@@ -1,6 +1,6 @@
 <?php
 
-namespace Elsner\AiWatcher\Services;
+namespace Elsner\HealthMonitor\Services;
 
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -148,14 +148,14 @@ class CodeScanner
     {
         $basePath = rtrim($basePath !== null ? $basePath : $this->basePath(), '/');
 
-        $paths = (array) config('ai-watcher.audit.scan.paths', [
+        $paths = (array) config('health-monitor.audit.scan.paths', [
             'app', 'bootstrap', 'config', 'database', 'routes', 'resources', 'public', 'storage/app',
         ]);
-        $exclude = (array) config('ai-watcher.audit.scan.exclude', [
+        $exclude = (array) config('health-monitor.audit.scan.exclude', [
             'vendor', 'node_modules', 'storage/framework', 'bootstrap/cache',
         ]);
-        $maxFiles = (int) config('ai-watcher.audit.scan.max_files', 5000);
-        $maxSize = (int) config('ai-watcher.audit.scan.max_file_size', 1048576);
+        $maxFiles = (int) config('health-monitor.audit.scan.max_files', 5000);
+        $maxSize = (int) config('health-monitor.audit.scan.max_file_size', 1048576);
 
         $findings = [];
         $scanned = 0;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Elsner\AiWatcher\Services;
+namespace Elsner\HealthMonitor\Services;
 
 use Composer\Semver\Semver;
 
@@ -166,7 +166,7 @@ class ProjectAuditor
      */
     protected function healthScores(array $packages, $laravel, $fresh)
     {
-        $cap = (int) config('ai-watcher.audit.max_health_checks', 25);
+        $cap = (int) config('health-monitor.audit.max_health_checks', 25);
 
         $direct = array_values(array_filter($packages, function ($package) {
             return $package['direct'] && empty($package['local']);
@@ -222,7 +222,7 @@ class ProjectAuditor
 
         // Unhealthy direct dependencies drag the score down a little too.
         foreach ($health as $package) {
-            if ($package['score'] < (int) config('ai-watcher.thresholds.caution', 60)) {
+            if ($package['score'] < (int) config('health-monitor.thresholds.caution', 60)) {
                 $score -= 3;
             }
         }
@@ -246,11 +246,11 @@ class ProjectAuditor
             return 'Vulnerable dependencies';
         }
 
-        if ($score >= (int) config('ai-watcher.thresholds.healthy', 80)) {
+        if ($score >= (int) config('health-monitor.thresholds.healthy', 80)) {
             return 'Healthy project';
         }
 
-        if ($score >= (int) config('ai-watcher.thresholds.caution', 60)) {
+        if ($score >= (int) config('health-monitor.thresholds.caution', 60)) {
             return 'Needs attention';
         }
 

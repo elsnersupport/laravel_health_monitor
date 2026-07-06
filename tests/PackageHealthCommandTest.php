@@ -1,6 +1,6 @@
 <?php
 
-namespace Elsner\AiWatcher\Tests;
+namespace Elsner\HealthMonitor\Tests;
 
 use Illuminate\Support\Facades\Http;
 
@@ -91,7 +91,7 @@ class PackageHealthCommandTest extends TestCase
     {
         $this->fakeApis();
 
-        config(['ai-watcher.ai.api_key' => 'sk-ant-test']);
+        config(['health-monitor.ai.api_key' => 'sk-ant-test']);
 
         $this->artisan('package:health', ['package' => 'acme/laravel-demo', '--ai' => true])
             ->expectsOutputToContain('AI Verdict')

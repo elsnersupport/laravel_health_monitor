@@ -1,25 +1,25 @@
 <?php
 
-namespace Elsner\AiWatcher;
+namespace Elsner\HealthMonitor;
 
-use Elsner\AiWatcher\Console\PackageHealthCommand;
-use Elsner\AiWatcher\Services\AiVerdict;
-use Elsner\AiWatcher\Services\AlternativesFinder;
-use Elsner\AiWatcher\Services\CodeScanner;
-use Elsner\AiWatcher\Services\CompatibilityChecker;
-use Elsner\AiWatcher\Services\GitHubClient;
-use Elsner\AiWatcher\Services\HealthScoreCalculator;
-use Elsner\AiWatcher\Services\InstalledPackages;
-use Elsner\AiWatcher\Services\PackageHealthAnalyzer;
-use Elsner\AiWatcher\Services\PackagistClient;
-use Elsner\AiWatcher\Services\ProjectAuditor;
+use Elsner\HealthMonitor\Console\PackageHealthCommand;
+use Elsner\HealthMonitor\Services\AiVerdict;
+use Elsner\HealthMonitor\Services\AlternativesFinder;
+use Elsner\HealthMonitor\Services\CodeScanner;
+use Elsner\HealthMonitor\Services\CompatibilityChecker;
+use Elsner\HealthMonitor\Services\GitHubClient;
+use Elsner\HealthMonitor\Services\HealthScoreCalculator;
+use Elsner\HealthMonitor\Services\InstalledPackages;
+use Elsner\HealthMonitor\Services\PackageHealthAnalyzer;
+use Elsner\HealthMonitor\Services\PackagistClient;
+use Elsner\HealthMonitor\Services\ProjectAuditor;
 use Illuminate\Support\ServiceProvider;
 
-class AiWatcherServiceProvider extends ServiceProvider
+class HealthMonitorServiceProvider extends ServiceProvider
 {
     public function register()
     {
-        $this->mergeConfigFrom(__DIR__.'/../config/ai-watcher.php', 'ai-watcher');
+        $this->mergeConfigFrom(__DIR__.'/../config/health-monitor.php', 'health-monitor');
 
         $this->app->singleton(PackagistClient::class);
         $this->app->singleton(GitHubClient::class);
@@ -52,20 +52,20 @@ class AiWatcherServiceProvider extends ServiceProvider
 
     public function boot()
     {
-        $this->loadViewsFrom(__DIR__.'/../resources/views', 'ai-watcher');
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'health-monitor');
 
-        if (config('ai-watcher.web.enabled', true)) {
+        if (config('health-monitor.web.enabled', true)) {
             $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
         }
 
         if ($this->app->runningInConsole()) {
             $this->publishes([
-                __DIR__.'/../config/ai-watcher.php' => $this->configPath('ai-watcher.php'),
-            ], 'ai-watcher-config');
+                __DIR__.'/../config/health-monitor.php' => $this->configPath('health-monitor.php'),
+            ], 'health-monitor-config');
 
             $this->publishes([
-                __DIR__.'/../resources/views' => $this->resourcePath('views/vendor/ai-watcher'),
-            ], 'ai-watcher-views');
+                __DIR__.'/../resources/views' => $this->resourcePath('views/vendor/health-monitor'),
+            ], 'health-monitor-views');
 
             $this->commands([
                 PackageHealthCommand::class,

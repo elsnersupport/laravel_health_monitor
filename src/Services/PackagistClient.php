@@ -1,8 +1,8 @@
 <?php
 
-namespace Elsner\AiWatcher\Services;
+namespace Elsner\HealthMonitor\Services;
 
-use Elsner\AiWatcher\Exceptions\PackageNotFoundException;
+use Elsner\HealthMonitor\Exceptions\PackageNotFoundException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
@@ -137,8 +137,8 @@ class PackagistClient
     protected function http()
     {
         return Http::withHeaders([
-            'User-Agent' => 'laravel-ai-watcher (https://github.com/elsner/laravel-ai-watcher)',
-        ])->timeout((int) config('ai-watcher.http.timeout', 15));
+            'User-Agent' => 'laravel-health-monitor (https://github.com/elsner/laravel-health-monitor)',
+        ])->timeout((int) config('health-monitor.http.timeout', 15));
     }
 
     /**
@@ -149,8 +149,8 @@ class PackagistClient
      */
     protected function cached($key, $fresh, $callback)
     {
-        $ttl = (int) config('ai-watcher.cache.ttl', 3600);
-        $cacheKey = config('ai-watcher.cache.prefix', 'ai-watcher').':'.$key;
+        $ttl = (int) config('health-monitor.cache.ttl', 3600);
+        $cacheKey = config('health-monitor.cache.prefix', 'health-monitor').':'.$key;
 
         if ($fresh || $ttl <= 0) {
             Cache::forget($cacheKey);
