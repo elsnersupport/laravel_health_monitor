@@ -1,0 +1,62 @@
+{
+    "name": "elsner/laravel-ai-watcher",
+    "description": "Check the health of any PHP/Laravel package before you install it. Health score, Laravel compatibility check, alternatives and optional AI verdict — powered by live Packagist + GitHub data.",
+    "keywords": [
+        "laravel",
+        "package",
+        "health",
+        "score",
+        "audit",
+        "packagist",
+        "github",
+        "compatibility",
+        "ci-cd",
+        "ai"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Elsner Technologies",
+            "email": "manojmondal@elsner.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.2.5",
+        "ext-json": "*",
+        "illuminate/support": "^7.0|^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/console": "^7.0|^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/http": "^7.0|^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
+        "guzzlehttp/guzzle": "^6.5.5|^7.0",
+        "composer/semver": "^1.5|^2.0|^3.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^5.0|^6.0|^7.0|^8.0|^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^8.5|^9.5|^10.5|^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Elsner\\AiWatcher\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Elsner\\AiWatcher\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Elsner\\AiWatcher\\AiWatcherServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
