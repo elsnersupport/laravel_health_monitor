@@ -119,6 +119,7 @@
         .view-toggle button.active { background: var(--blue); color: #fff; }
 
         .pkg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+        .pkg-grid[hidden] { display: none; }
         .pkg-card {
             border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
             display: flex; flex-direction: column; gap: 8px;
