@@ -1,5 +1,5 @@
 {
-    "name": "elsner/laravel-health-monitor",
+    "name": "elsnertechnologies/laravel-health-monitor",
     "description": "Check the health of any PHP/Laravel package before you install it. Health score, Laravel compatibility check, alternatives and optional AI verdict — powered by live Packagist + GitHub data.",
     "keywords": [
         "laravel",
